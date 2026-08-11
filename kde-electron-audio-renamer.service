@@ -1,0 +1,13 @@
+[Unit]
+Description=Rename Chromium Electron audio streams for KDE
+Wants=pipewire-pulse.service
+After=pipewire-pulse.service
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/kde-electron-audio-renamer
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target
